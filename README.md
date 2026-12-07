@@ -17,6 +17,7 @@ Kumpulan sertifikasi dari [Yugabyte University](https://university.yugabyte.com/
 | 1 | Practitioner: Introduction to Distributed SQL (UCF100) | 2026-12-07 | [Badge](certificates/01-introduction-to-distributed-sql.png) | [Verifikasi](https://www.credential.net/c00bfc14-cfcc-40c5-95bd-7b28b96e4159) |
 | 2 | Practitioner: Introduction to YugabyteDB (UCF101) | 2026-12-07 | [Badge](certificates/02-introduction-to-yugabytedb.png) | [Verifikasi](https://www.credential.net/04b165c6-000f-4ce7-bb45-c983a740b9b3) |
 | 3 | Practitioner: YugabyteDB Managed Basics (UCF091) | 2026-12-07 | [Badge](certificates/03-yugabytedb-managed-basics.png) | [Verifikasi](https://www.credential.net/31e877cc-395d-41cf-a3d0-9feefbd43441) |
+| 4 | Administrator: YugabyteDB Fundamentals (DBA100) | 2026-12-07 | [Badge](certificates/04-yugabytedb-fundamentals.png) | [Verifikasi](https://www.credential.net/37f0d6dd-5303-46b3-82dc-4d105e61c5e5) |
 
 <!-- Tambah baris per sertifikat. Simpan file di folder certificates/ -->
 
@@ -25,6 +26,7 @@ Kumpulan sertifikasi dari [Yugabyte University](https://university.yugabyte.com/
 <img src="certificates/01-introduction-to-distributed-sql.png" alt="Introduction to Distributed SQL" width="200">
 <img src="certificates/02-introduction-to-yugabytedb.png" alt="Introduction to YugabyteDB" width="200">
 <img src="certificates/03-yugabytedb-managed-basics.png" alt="YugabyteDB Managed Basics" width="200">
+<img src="certificates/04-yugabytedb-fundamentals.png" alt="YugabyteDB Fundamentals" width="200">
 
 ## 📝 Catatan Belajar
 
