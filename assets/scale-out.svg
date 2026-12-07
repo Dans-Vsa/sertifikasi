@@ -1,62 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="260" viewBox="0 0 860 260" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <!-- Scale out: node 4 ditambahkan, tablet dipindah otomatis supaya beban rata. Siklus 8 detik. -->
-  <rect width="860" height="260" rx="14" fill="#14112b"/>
+  <rect width="860" height="260" rx="14" fill="#0B1220"/>
 
   <!-- node 1-3 -->
   <g>
-    <rect x="40"  y="40" width="170" height="150" rx="10" fill="#221d45" stroke="#6b63a8"/>
+    <rect x="40"  y="40" width="170" height="150" rx="10" fill="#14243A" stroke="#64748B"/>
     <text x="125" y="66" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Node 1</text>
-    <rect x="240" y="40" width="170" height="150" rx="10" fill="#221d45" stroke="#6b63a8"/>
+    <rect x="240" y="40" width="170" height="150" rx="10" fill="#14243A" stroke="#64748B"/>
     <text x="325" y="66" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Node 2</text>
-    <rect x="440" y="40" width="170" height="150" rx="10" fill="#221d45" stroke="#6b63a8"/>
+    <rect x="440" y="40" width="170" height="150" rx="10" fill="#14243A" stroke="#64748B"/>
     <text x="525" y="66" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Node 3</text>
   </g>
 
   <!-- node 4 muncul -->
   <g opacity="0">
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.2;0.28;0.95;1" dur="8s" repeatCount="indefinite"/>
-    <rect x="640" y="40" width="170" height="150" rx="10" fill="#221d45" stroke="#4cd38a" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="725" y="66" fill="#4cd38a" font-size="15" text-anchor="middle" font-weight="600">Node 4 (baru)</text>
+    <rect x="640" y="40" width="170" height="150" rx="10" fill="#14243A" stroke="#34D399" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="725" y="66" fill="#34D399" font-size="15" text-anchor="middle" font-weight="600">Node 4 (new)</text>
   </g>
 
   <!-- tablet tetap -->
   <g font-size="12" text-anchor="middle" fill="#ffffff">
-    <rect x="60"  y="82"  width="130" height="26" rx="6" fill="#ff6e42"/><text x="125" y="100">Tablet A</text>
-    <rect x="60"  y="116" width="130" height="26" rx="6" fill="#ff6e42"/><text x="125" y="134">Tablet B</text>
-    <rect x="260" y="82"  width="130" height="26" rx="6" fill="#ff6e42"/><text x="325" y="100">Tablet D</text>
-    <rect x="260" y="116" width="130" height="26" rx="6" fill="#ff6e42"/><text x="325" y="134">Tablet E</text>
-    <rect x="460" y="82"  width="130" height="26" rx="6" fill="#ff6e42"/><text x="525" y="100">Tablet G</text>
-    <rect x="460" y="116" width="130" height="26" rx="6" fill="#ff6e42"/><text x="525" y="134">Tablet H</text>
+    <rect x="60"  y="82"  width="130" height="26" rx="6" fill="#60A5FA"/><text x="125" y="100">Tablet A</text>
+    <rect x="60"  y="116" width="130" height="26" rx="6" fill="#60A5FA"/><text x="125" y="134">Tablet B</text>
+    <rect x="260" y="82"  width="130" height="26" rx="6" fill="#60A5FA"/><text x="325" y="100">Tablet D</text>
+    <rect x="260" y="116" width="130" height="26" rx="6" fill="#60A5FA"/><text x="325" y="134">Tablet E</text>
+    <rect x="460" y="82"  width="130" height="26" rx="6" fill="#60A5FA"/><text x="525" y="100">Tablet G</text>
+    <rect x="460" y="116" width="130" height="26" rx="6" fill="#60A5FA"/><text x="525" y="134">Tablet H</text>
   </g>
 
   <!-- tablet yang dipindah ke node 4 -->
   <g font-size="12" text-anchor="middle" fill="#ffffff">
     <g>
       <animateTransform attributeName="transform" type="translate" values="0,0;0,0;600,-68;600,-68;0,0" keyTimes="0;0.32;0.45;0.95;1" dur="8s" repeatCount="indefinite"/>
-      <rect x="60" y="150" width="130" height="26" rx="6" fill="#ff6e42"/><text x="125" y="168">Tablet C</text>
+      <rect x="60" y="150" width="130" height="26" rx="6" fill="#60A5FA"/><text x="125" y="168">Tablet C</text>
     </g>
     <g>
       <animateTransform attributeName="transform" type="translate" values="0,0;0,0;400,-34;400,-34;0,0" keyTimes="0;0.45;0.58;0.95;1" dur="8s" repeatCount="indefinite"/>
-      <rect x="260" y="150" width="130" height="26" rx="6" fill="#ff6e42"/><text x="325" y="168">Tablet F</text>
+      <rect x="260" y="150" width="130" height="26" rx="6" fill="#60A5FA"/><text x="325" y="168">Tablet F</text>
     </g>
     <g>
       <animateTransform attributeName="transform" type="translate" values="0,0;0,0;200,0;200,0;0,0" keyTimes="0;0.58;0.71;0.95;1" dur="8s" repeatCount="indefinite"/>
-      <rect x="460" y="150" width="130" height="26" rx="6" fill="#ff6e42"/><text x="525" y="168">Tablet I</text>
+      <rect x="460" y="150" width="130" height="26" rx="6" fill="#60A5FA"/><text x="525" y="168">Tablet I</text>
     </g>
   </g>
 
   <!-- keterangan -->
-  <g font-size="14" fill="#c9c3e6">
-    <text x="40" y="230" opacity="0">Cluster berjalan dengan 3 node, masing-masing memegang 3 tablet
+  <g font-size="14" fill="#F1F5F9">
+    <text x="40" y="230" opacity="0">A three-node cluster; each node hosts three tablets
       <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.19;0.2;1" dur="8s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="230" opacity="0">Node baru ditambahkan tanpa mematikan cluster
+    <text x="40" y="230" opacity="0">A fourth node joins while the cluster stays online
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2;0.21;0.31;0.32;1" dur="8s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="230" opacity="0">Load balancer memindahkan sebagian tablet ke node baru
+    <text x="40" y="230" opacity="0">The YB-Master load balancer moves some tablets to the new node
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.32;0.33;0.71;0.72;1" dur="8s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="230" opacity="0">Beban kembali rata: kapasitas naik dengan menambah node (scale out)
+    <text x="40" y="230" opacity="0">Load is even again: capacity grows by adding nodes (scale out)
       <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.72;0.73;0.95;1" dur="8s" repeatCount="indefinite"/>
     </text>
   </g>

@@ -1,88 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <!-- Satu siklus write di YugabyteDB dengan Raft, berulang tiap 8 detik -->
-  <rect width="860" height="300" rx="14" fill="#14112b"/>
+  <rect width="860" height="300" rx="14" fill="#0B1220"/>
 
   <!-- jalur -->
-  <g stroke="#3a3466" stroke-width="2" stroke-dasharray="4 6">
+  <g stroke="#1E3350" stroke-width="2" stroke-dasharray="4 6">
     <line x1="160" y1="140" x2="330" y2="140"/>
     <line x1="450" y1="128" x2="660" y2="72"/>
     <line x1="450" y1="152" x2="660" y2="208"/>
   </g>
 
   <!-- client -->
-  <rect x="40" y="110" width="120" height="60" rx="10" fill="#221d45" stroke="#6b63a8"/>
-  <text x="100" y="137" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Aplikasi</text>
-  <text x="100" y="156" fill="#9d96c9" font-size="12" text-anchor="middle">client</text>
-  <text x="100" y="196" fill="#4cd38a" font-size="13" text-anchor="middle" font-weight="600" opacity="0">OK
+  <rect x="40" y="110" width="120" height="60" rx="10" fill="#14243A" stroke="#64748B"/>
+  <text x="100" y="137" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Application</text>
+  <text x="100" y="156" fill="#94A3B8" font-size="12" text-anchor="middle">client</text>
+  <text x="100" y="196" fill="#34D399" font-size="13" text-anchor="middle" font-weight="600" opacity="0">OK
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.74;0.76;0.95;1" dur="8s" repeatCount="indefinite"/>
   </text>
 
   <!-- leader -->
-  <rect x="330" y="105" width="120" height="70" rx="10" fill="#2d1c3f" stroke="#ff6e42" stroke-width="2">
-    <animate attributeName="stroke" values="#ff6e42;#ff6e42;#4cd38a;#4cd38a;#ff6e42" keyTimes="0;0.5;0.52;0.62;1" dur="8s" repeatCount="indefinite"/>
+  <rect x="330" y="105" width="120" height="70" rx="10" fill="#172C4D" stroke="#60A5FA" stroke-width="2">
+    <animate attributeName="stroke" values="#60A5FA;#60A5FA;#34D399;#34D399;#60A5FA" keyTimes="0;0.5;0.52;0.62;1" dur="8s" repeatCount="indefinite"/>
   </rect>
   <text x="390" y="134" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Node 1</text>
-  <text x="390" y="153" fill="#ff9b7a" font-size="12" text-anchor="middle">Tablet 1 · leader</text>
-  <text x="390" y="196" fill="#4cd38a" font-size="13" text-anchor="middle" font-weight="600" opacity="0">commit
+  <text x="390" y="153" fill="#93C5FD" font-size="12" text-anchor="middle">Tablet 1 · leader</text>
+  <text x="390" y="196" fill="#34D399" font-size="13" text-anchor="middle" font-weight="600" opacity="0">commit
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.52;0.9;1" dur="8s" repeatCount="indefinite"/>
   </text>
 
   <!-- follower -->
-  <rect x="660" y="40" width="140" height="64" rx="10" fill="#221d45" stroke="#6b63a8"/>
+  <rect x="660" y="40" width="140" height="64" rx="10" fill="#14243A" stroke="#64748B"/>
   <text x="730" y="67" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Node 2</text>
-  <text x="730" y="86" fill="#9d96c9" font-size="12" text-anchor="middle">Tablet 1 · follower</text>
+  <text x="730" y="86" fill="#94A3B8" font-size="12" text-anchor="middle">Tablet 1 · follower</text>
 
-  <rect x="660" y="176" width="140" height="64" rx="10" fill="#221d45" stroke="#6b63a8"/>
+  <rect x="660" y="176" width="140" height="64" rx="10" fill="#14243A" stroke="#64748B"/>
   <text x="730" y="203" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Node 3</text>
-  <text x="730" y="222" fill="#9d96c9" font-size="12" text-anchor="middle">Tablet 1 · follower</text>
+  <text x="730" y="222" fill="#94A3B8" font-size="12" text-anchor="middle">Tablet 1 · follower</text>
 
   <!-- 1. client mengirim write ke leader -->
-  <circle r="7" fill="#ff6e42" opacity="0">
+  <circle r="7" fill="#60A5FA" opacity="0">
     <animateMotion path="M160,140 L330,140" keyPoints="0;0;1;1" keyTimes="0;0.03;0.17;1" calcMode="linear" dur="8s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.17;0.18;1" dur="8s" repeatCount="indefinite"/>
   </circle>
 
   <!-- 2. leader mereplikasi ke follower -->
-  <circle r="7" fill="#ff6e42" opacity="0">
+  <circle r="7" fill="#60A5FA" opacity="0">
     <animateMotion path="M450,128 L660,72" keyPoints="0;0;1;1" keyTimes="0;0.19;0.33;1" calcMode="linear" dur="8s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.18;0.19;0.33;0.34;1" dur="8s" repeatCount="indefinite"/>
   </circle>
-  <circle r="7" fill="#ff6e42" opacity="0">
+  <circle r="7" fill="#60A5FA" opacity="0">
     <animateMotion path="M450,152 L660,208" keyPoints="0;0;1;1" keyTimes="0;0.19;0.33;1" calcMode="linear" dur="8s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.18;0.19;0.33;0.34;1" dur="8s" repeatCount="indefinite"/>
   </circle>
 
   <!-- 3. follower mengirim ack -->
-  <circle r="6" fill="#4cd38a" opacity="0">
+  <circle r="6" fill="#34D399" opacity="0">
     <animateMotion path="M660,72 L450,128" keyPoints="0;0;1;1" keyTimes="0;0.35;0.49;1" calcMode="linear" dur="8s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.34;0.35;0.49;0.5;1" dur="8s" repeatCount="indefinite"/>
   </circle>
-  <circle r="6" fill="#4cd38a" opacity="0">
+  <circle r="6" fill="#34D399" opacity="0">
     <animateMotion path="M660,208 L450,152" keyPoints="0;0;1;1" keyTimes="0;0.35;0.49;1" calcMode="linear" dur="8s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.34;0.35;0.49;0.5;1" dur="8s" repeatCount="indefinite"/>
   </circle>
 
   <!-- 4. leader membalas client -->
-  <circle r="6" fill="#4cd38a" opacity="0">
+  <circle r="6" fill="#34D399" opacity="0">
     <animateMotion path="M330,140 L160,140" keyPoints="0;0;1;1" keyTimes="0;0.6;0.74;1" calcMode="linear" dur="8s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.59;0.6;0.74;0.75;1" dur="8s" repeatCount="indefinite"/>
   </circle>
 
   <!-- keterangan langkah -->
-  <g font-size="14" fill="#c9c3e6">
-    <text x="40" y="275" opacity="0">1. Aplikasi mengirim write ke leader tablet
+  <g font-size="14" fill="#F1F5F9">
+    <text x="40" y="275" opacity="0">1. Application mengirim write ke leader tablet
       <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.01;0.17;0.18;1" dur="8s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="275" opacity="0">2. Leader mereplikasi data ke follower lewat Raft
+    <text x="40" y="275" opacity="0">2. The leader appends it to its Raft log and replicates it to the followers
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.18;0.19;0.33;0.34;1" dur="8s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="275" opacity="0">3. Follower menyimpan data dan mengirim konfirmasi
+    <text x="40" y="275" opacity="0">3. Each follower persists the entry and acknowledges
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.34;0.35;0.49;0.5;1" dur="8s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="275" opacity="0">4. Mayoritas (2 dari 3) setuju, write di-commit
+    <text x="40" y="275" opacity="0">4. A majority (2 of 3) has the entry, so it is committed
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5;0.51;0.59;0.6;1" dur="8s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="275" opacity="0">5. Leader membalas aplikasi bahwa write berhasil
+    <text x="40" y="275" opacity="0">5. The leader replies to the application: write succeeded
       <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.6;0.61;0.98;1" dur="8s" repeatCount="indefinite"/>
     </text>
   </g>

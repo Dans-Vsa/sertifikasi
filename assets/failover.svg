@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <!-- Failover: leader mati, follower memilih leader baru lewat Raft, aplikasi tetap bisa menulis. Siklus 10 detik. -->
-  <rect width="860" height="300" rx="14" fill="#14112b"/>
+  <!-- Failover: leader mati, follower memilih new leader lewat Raft, aplikasi tetap bisa menulis. Siklus 10 detik. -->
+  <rect width="860" height="300" rx="14" fill="#0B1220"/>
 
-  <g stroke="#3a3466" stroke-width="2" stroke-dasharray="4 6">
+  <g stroke="#1E3350" stroke-width="2" stroke-dasharray="4 6">
     <line x1="160" y1="140" x2="330" y2="140"/>
     <line x1="450" y1="128" x2="660" y2="72"/>
     <line x1="450" y1="152" x2="660" y2="208"/>
@@ -10,75 +10,75 @@
   </g>
 
   <!-- client -->
-  <rect x="40" y="110" width="120" height="60" rx="10" fill="#221d45" stroke="#6b63a8"/>
-  <text x="100" y="137" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Aplikasi</text>
-  <text x="100" y="156" fill="#9d96c9" font-size="12" text-anchor="middle">client</text>
+  <rect x="40" y="110" width="120" height="60" rx="10" fill="#14243A" stroke="#64748B"/>
+  <text x="100" y="137" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Application</text>
+  <text x="100" y="156" fill="#94A3B8" font-size="12" text-anchor="middle">client</text>
 
   <!-- node 1: leader lama -->
-  <rect x="330" y="105" width="120" height="70" rx="10" fill="#2d1c3f" stroke="#ff6e42" stroke-width="2">
-    <animate attributeName="stroke" values="#ff6e42;#ff6e42;#e5484d;#e5484d;#ff6e42" keyTimes="0;0.15;0.17;0.97;1" dur="10s" repeatCount="indefinite"/>
-    <animate attributeName="fill" values="#2d1c3f;#2d1c3f;#3a1520;#3a1520;#2d1c3f" keyTimes="0;0.15;0.17;0.97;1" dur="10s" repeatCount="indefinite"/>
+  <rect x="330" y="105" width="120" height="70" rx="10" fill="#172C4D" stroke="#60A5FA" stroke-width="2">
+    <animate attributeName="stroke" values="#60A5FA;#60A5FA;#F87171;#F87171;#60A5FA" keyTimes="0;0.15;0.17;0.97;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#172C4D;#172C4D;#3B1C24;#3B1C24;#172C4D" keyTimes="0;0.15;0.17;0.97;1" dur="10s" repeatCount="indefinite"/>
   </rect>
   <text x="390" y="134" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Node 1</text>
-  <text x="390" y="153" fill="#ff9b7a" font-size="12" text-anchor="middle">Tablet 1 · leader
+  <text x="390" y="153" fill="#93C5FD" font-size="12" text-anchor="middle">Tablet 1 · leader
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.15;0.17;0.97;1" dur="10s" repeatCount="indefinite"/>
   </text>
-  <text x="390" y="153" fill="#e5484d" font-size="12" text-anchor="middle" font-weight="600" opacity="0">mati
+  <text x="390" y="153" fill="#F87171" font-size="12" text-anchor="middle" font-weight="600" opacity="0">down
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.15;0.17;0.97;1" dur="10s" repeatCount="indefinite"/>
   </text>
 
-  <!-- node 2: jadi leader baru -->
-  <rect x="660" y="40" width="140" height="64" rx="10" fill="#221d45" stroke="#6b63a8" stroke-width="2">
-    <animate attributeName="stroke" values="#6b63a8;#6b63a8;#ff6e42;#ff6e42;#6b63a8" keyTimes="0;0.47;0.49;0.97;1" dur="10s" repeatCount="indefinite"/>
+  <!-- node 2: jadi new leader -->
+  <rect x="660" y="40" width="140" height="64" rx="10" fill="#14243A" stroke="#64748B" stroke-width="2">
+    <animate attributeName="stroke" values="#64748B;#64748B;#60A5FA;#60A5FA;#64748B" keyTimes="0;0.47;0.49;0.97;1" dur="10s" repeatCount="indefinite"/>
   </rect>
   <text x="730" y="67" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Node 2</text>
-  <text x="730" y="86" fill="#9d96c9" font-size="12" text-anchor="middle">Tablet 1 · follower
+  <text x="730" y="86" fill="#94A3B8" font-size="12" text-anchor="middle">Tablet 1 · follower
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.47;0.49;0.97;1" dur="10s" repeatCount="indefinite"/>
   </text>
-  <text x="730" y="86" fill="#ff9b7a" font-size="12" text-anchor="middle" opacity="0">Tablet 1 · leader baru
+  <text x="730" y="86" fill="#93C5FD" font-size="12" text-anchor="middle" opacity="0">Tablet 1 · new leader
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.47;0.49;0.97;1" dur="10s" repeatCount="indefinite"/>
   </text>
 
   <!-- node 3 -->
-  <rect x="660" y="176" width="140" height="64" rx="10" fill="#221d45" stroke="#6b63a8"/>
+  <rect x="660" y="176" width="140" height="64" rx="10" fill="#14243A" stroke="#64748B"/>
   <text x="730" y="203" fill="#ffffff" font-size="15" text-anchor="middle" font-weight="600">Node 3</text>
-  <text x="730" y="222" fill="#9d96c9" font-size="12" text-anchor="middle">Tablet 1 · follower</text>
+  <text x="730" y="222" fill="#94A3B8" font-size="12" text-anchor="middle">Tablet 1 · follower</text>
 
   <!-- pemilihan: node 2 minta suara, node 3 setuju -->
-  <circle r="6" fill="#f5c518" opacity="0">
+  <circle r="6" fill="#FBBF24" opacity="0">
     <animateMotion path="M730,104 L730,176" keyPoints="0;0;1;1" keyTimes="0;0.26;0.35;1" calcMode="linear" dur="10s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.25;0.26;0.35;0.36;1" dur="10s" repeatCount="indefinite"/>
   </circle>
-  <circle r="6" fill="#4cd38a" opacity="0">
+  <circle r="6" fill="#34D399" opacity="0">
     <animateMotion path="M730,176 L730,104" keyPoints="0;0;1;1" keyTimes="0;0.37;0.46;1" calcMode="linear" dur="10s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.36;0.37;0.46;0.47;1" dur="10s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- write berikutnya diarahkan ke leader baru -->
-  <circle r="7" fill="#ff6e42" opacity="0">
+  <!-- write berikutnya diarahkan ke new leader -->
+  <circle r="7" fill="#60A5FA" opacity="0">
     <animateMotion path="M160,130 C300,40 520,40 660,66" keyPoints="0;0;1;1" keyTimes="0;0.56;0.7;1" calcMode="linear" dur="10s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.55;0.56;0.7;0.71;1" dur="10s" repeatCount="indefinite"/>
   </circle>
-  <circle r="6" fill="#4cd38a" opacity="0">
+  <circle r="6" fill="#34D399" opacity="0">
     <animateMotion path="M660,66 C520,40 300,40 160,130" keyPoints="0;0;1;1" keyTimes="0;0.74;0.88;1" calcMode="linear" dur="10s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.73;0.74;0.88;0.89;1" dur="10s" repeatCount="indefinite"/>
   </circle>
 
   <!-- keterangan -->
-  <g font-size="14" fill="#c9c3e6">
-    <text x="40" y="275" opacity="0">Node 1 adalah leader untuk Tablet 1
+  <g font-size="14" fill="#F1F5F9">
+    <text x="40" y="275" opacity="0">Node 1 is the leader of Tablet 1
       <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.01;0.15;0.16;1" dur="10s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="275" opacity="0">Node 1 mati. Follower berhenti menerima heartbeat dari leader
+    <text x="40" y="275" opacity="0">Node 1 fails. The followers stop receiving heartbeats from the leader
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.16;0.17;0.25;0.26;1" dur="10s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="275" opacity="0">Node 2 mencalonkan diri dan meminta suara ke Node 3
+    <text x="40" y="275" opacity="0">Node 2 times out, becomes a candidate and asks Node 3 for a vote
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.26;0.27;0.46;0.47;1" dur="10s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="275" opacity="0">Dapat 2 dari 3 suara: Node 2 menjadi leader baru
+    <text x="40" y="275" opacity="0">Dapat 2 dari 3 suara: Node 2 menjadi new leader
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.47;0.48;0.55;0.56;1" dur="10s" repeatCount="indefinite"/>
     </text>
-    <text x="40" y="275" opacity="0">Aplikasi tetap bisa menulis lewat leader baru, tanpa downtime
+    <text x="40" y="275" opacity="0">Application tetap bisa menulis lewat new leader, tanpa downtime
       <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.56;0.57;0.96;1" dur="10s" repeatCount="indefinite"/>
     </text>
   </g>

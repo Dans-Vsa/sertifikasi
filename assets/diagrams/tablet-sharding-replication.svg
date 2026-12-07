@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60A5FA"/></marker><marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#60A5FA"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#34D399"/></marker><marker id="gs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#34D399"/></marker><marker id="y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/></marker><marker id="ys" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#FBBF24"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker><marker id="ms" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#94A3B8"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F87171"/></marker><marker id="rs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#F87171"/></marker></defs>
+  <rect x="0" y="0" width="860" height="470" rx="14" fill="#0B1220" stroke="#1E3350" stroke-width="1.2"/>
+  <text x="32" y="42" font-size="19" fill="#FFFFFF" font-weight="700">Tablet sharding and replication</text>
+  <text x="32" y="64" font-size="13" fill="#94A3B8">Sharding splits a table into tablets (scale). Replication copies every tablet to RF nodes (fault tolerance).</text>
+  <text x="40" y="104" font-size="12" fill="#60A5FA" font-weight="700">1 · SHARDING</text>
+  <rect x="40" y="116" width="150" height="150" rx="8" fill="#14243A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="115" y="140" font-size="13.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">tbl_products</text>
+  <rect x="56" y="152" width="118" height="18" rx="3" fill="#1B3152"/>
+  <text x="66" y="165" font-size="11" fill="#F1F5F9">id = 1  ·  …</text>
+  <rect x="56" y="174" width="118" height="18" rx="3" fill="#1B3152"/>
+  <text x="66" y="187" font-size="11" fill="#F1F5F9">id = 2  ·  …</text>
+  <rect x="56" y="196" width="118" height="18" rx="3" fill="#1B3152"/>
+  <text x="66" y="209" font-size="11" fill="#F1F5F9">id = 3  ·  …</text>
+  <rect x="56" y="218" width="118" height="18" rx="3" fill="#1B3152"/>
+  <text x="66" y="231" font-size="11" fill="#F1F5F9">id = 4  ·  …</text>
+  <rect x="56" y="240" width="118" height="18" rx="3" fill="#1B3152"/>
+  <text x="66" y="253" font-size="11" fill="#F1F5F9">id = 5  ·  …</text>
+  <line x1="192" y1="190" x2="232" y2="190" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="236" y="166" width="112" height="48" rx="24" fill="#1B3152" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="292" y="187" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle">hash(id)</text>
+  <text x="292" y="204" font-size="11" fill="#94A3B8" text-anchor="middle">0x0000 – 0xFFFF</text>
+  <line x1="350" y1="190" x2="392" y2="138" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="396" y="116" width="150" height="44" rx="8" fill="#14243A" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="410" y="135" font-size="13" fill="#FFFFFF" font-weight="700">Tablet 1</text>
+  <text x="410" y="152" font-size="11" fill="#94A3B8">0x0000 – 0x5554</text>
+  <line x1="350" y1="190" x2="392" y2="192" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="396" y="170" width="150" height="44" rx="8" fill="#14243A" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="410" y="189" font-size="13" fill="#FFFFFF" font-weight="700">Tablet 2</text>
+  <text x="410" y="206" font-size="11" fill="#94A3B8">0x5555 – 0xAAA9</text>
+  <line x1="350" y1="190" x2="392" y2="246" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#a)"/>
+  <rect x="396" y="224" width="150" height="44" rx="8" fill="#14243A" stroke="#60A5FA" stroke-width="1.2"/>
+  <text x="410" y="243" font-size="13" fill="#FFFFFF" font-weight="700">Tablet 3</text>
+  <text x="410" y="260" font-size="11" fill="#94A3B8">0xAAAA – 0xFFFF</text>
+  <text x="590" y="104" font-size="12" fill="#60A5FA" font-weight="700">2 · REPLICATION (RF = 3)</text>
+  <rect x="590" y="116" width="76" height="150" rx="8" fill="#14243A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="628" y="136" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 1</text>
+  <rect x="596" y="150" width="64" height="26" rx="5" fill="#2563EB" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="628" y="167" font-size="11.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">T1 L</text>
+  <rect x="596" y="186" width="64" height="26" rx="5" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="628" y="203" font-size="11.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">T2 F</text>
+  <rect x="596" y="222" width="64" height="26" rx="5" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="628" y="239" font-size="11.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">T3 F</text>
+  <rect x="674" y="116" width="76" height="150" rx="8" fill="#14243A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="712" y="136" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 2</text>
+  <rect x="680" y="150" width="64" height="26" rx="5" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="712" y="167" font-size="11.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">T1 F</text>
+  <rect x="680" y="186" width="64" height="26" rx="5" fill="#2563EB" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="712" y="203" font-size="11.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">T2 L</text>
+  <rect x="680" y="222" width="64" height="26" rx="5" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="712" y="239" font-size="11.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">T3 F</text>
+  <rect x="758" y="116" width="76" height="150" rx="8" fill="#14243A" stroke="#64748B" stroke-width="1.2"/>
+  <text x="796" y="136" font-size="12" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 3</text>
+  <rect x="764" y="150" width="64" height="26" rx="5" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="796" y="167" font-size="11.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">T1 F</text>
+  <rect x="764" y="186" width="64" height="26" rx="5" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="796" y="203" font-size="11.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">T2 F</text>
+  <rect x="764" y="222" width="64" height="26" rx="5" fill="#2563EB" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="796" y="239" font-size="11.5" fill="#FFFFFF" font-weight="600" text-anchor="middle">T3 L</text>
+  <line x1="548" y1="190" x2="584" y2="190" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="40" y1="296" x2="820" y2="296" stroke="#1E3350" stroke-width="1.2"/>
+  <text x="56" y="324" font-size="12.5" fill="#94A3B8" font-weight="600"></text>
+  <text x="170" y="324" font-size="12.5" fill="#60A5FA" font-weight="700">Sharding</text>
+  <text x="500" y="324" font-size="12.5" fill="#60A5FA" font-weight="700">Replication</text>
+  <text x="56" y="350" font-size="12.5" fill="#94A3B8" font-weight="600">Purpose</text>
+  <text x="170" y="350" font-size="12.5" fill="#F1F5F9">spread data and load across nodes</text>
+  <text x="500" y="350" font-size="12.5" fill="#F1F5F9">survive node failures without data loss</text>
+  <text x="56" y="376" font-size="12.5" fill="#94A3B8" font-weight="600">Unit</text>
+  <text x="170" y="376" font-size="12.5" fill="#F1F5F9">tablet (a hash or range slice)</text>
+  <text x="500" y="376" font-size="12.5" fill="#F1F5F9">Raft group of RF tablet replicas</text>
+  <text x="56" y="402" font-size="12.5" fill="#94A3B8" font-weight="600">Adds</text>
+  <text x="170" y="402" font-size="12.5" fill="#F1F5F9">write/read capacity</text>
+  <text x="500" y="402" font-size="12.5" fill="#F1F5F9">availability and durability</text>
+  <text x="56" y="428" font-size="12.5" fill="#94A3B8" font-weight="600">Example</text>
+  <text x="170" y="428" font-size="12.5" fill="#F1F5F9">3 tablets cover 0x0000 – 0xFFFF</text>
+  <text x="500" y="428" font-size="12.5" fill="#F1F5F9">each tablet lives on 3 different nodes</text>
+  <text x="430" y="456" font-size="12" fill="#94A3B8" text-anchor="middle">Leaders are spread so each node leads one tablet. Real tablet counts depend on table size and settings.</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60A5FA"/></marker><marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#60A5FA"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#34D399"/></marker><marker id="gs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#34D399"/></marker><marker id="y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/></marker><marker id="ys" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#FBBF24"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker><marker id="ms" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#94A3B8"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F87171"/></marker><marker id="rs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#F87171"/></marker></defs>
+  <rect x="0" y="0" width="860" height="520" rx="14" fill="#0B1220" stroke="#1E3350" stroke-width="1.2"/>
+  <text x="32" y="42" font-size="19" fill="#FFFFFF" font-weight="700">Automatic failover of a tablet leader (RF = 3)</text>
+  <text x="32" y="64" font-size="13" fill="#94A3B8">Six stages for one tablet. Timings depend on failure-detection settings, placement and the kind of failure.</text>
+  <rect x="30" y="88" width="260" height="186" rx="10" fill="#14243A" stroke="#1E3350" stroke-width="1.2"/>
+  <text x="46" y="114" font-size="13.5" fill="#FFFFFF" font-weight="700">1  Normal operation</text>
+  <rect x="50" y="132" width="64" height="62" rx="6" fill="#2563EB" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="82" y="154" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 1</text>
+  <text x="82" y="174" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">leader</text>
+  <rect x="130" y="132" width="64" height="62" rx="6" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="162" y="154" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 2</text>
+  <text x="162" y="174" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">follower</text>
+  <rect x="210" y="132" width="64" height="62" rx="6" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="242" y="154" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 3</text>
+  <text x="242" y="174" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">follower</text>
+  <line x1="116" y1="163" x2="128" y2="163" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="196" y1="163" x2="208" y2="163" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="46" y="222" font-size="11.5" fill="#F1F5F9">Node 1 leads T1 and sends heartbeats.</text>
+  <rect x="46" y="236" width="228" height="24" rx="12" fill="#0B1220" stroke="#34D399" stroke-width="1.2"/>
+  <text x="160" y="253" font-size="11.5" fill="#34D399" font-weight="600" text-anchor="middle">reads and writes served</text>
+  <rect x="300" y="88" width="260" height="186" rx="10" fill="#14243A" stroke="#1E3350" stroke-width="1.2"/>
+  <text x="316" y="114" font-size="13.5" fill="#FFFFFF" font-weight="700">2  Leader failure</text>
+  <rect x="320" y="132" width="64" height="62" rx="6" fill="#3B1C24" stroke="#F87171" stroke-width="1.2"/>
+  <text x="352" y="154" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 1</text>
+  <text x="352" y="174" font-size="10.5" fill="#F87171" font-weight="600" text-anchor="middle">down</text>
+  <rect x="400" y="132" width="64" height="62" rx="6" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="432" y="154" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 2</text>
+  <text x="432" y="174" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">follower</text>
+  <rect x="480" y="132" width="64" height="62" rx="6" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="512" y="154" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 3</text>
+  <text x="512" y="174" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">follower</text>
+  <text x="316" y="222" font-size="11.5" fill="#F1F5F9">Node 1 crashes or is partitioned away.</text>
+  <rect x="316" y="236" width="228" height="24" rx="12" fill="#0B1220" stroke="#F87171" stroke-width="1.2"/>
+  <text x="430" y="253" font-size="11.5" fill="#F87171" font-weight="600" text-anchor="middle">T1 unavailable</text>
+  <rect x="570" y="88" width="260" height="186" rx="10" fill="#14243A" stroke="#1E3350" stroke-width="1.2"/>
+  <text x="586" y="114" font-size="13.5" fill="#FFFFFF" font-weight="700">3  Failure detection</text>
+  <rect x="590" y="132" width="64" height="62" rx="6" fill="#3B1C24" stroke="#F87171" stroke-width="1.2"/>
+  <text x="622" y="154" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 1</text>
+  <text x="622" y="174" font-size="10.5" fill="#F87171" font-weight="600" text-anchor="middle">down</text>
+  <rect x="670" y="132" width="64" height="62" rx="6" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="702" y="154" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 2</text>
+  <text x="702" y="174" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">follower</text>
+  <rect x="750" y="132" width="64" height="62" rx="6" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="782" y="154" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 3</text>
+  <text x="782" y="174" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">follower</text>
+  <text x="586" y="222" font-size="11.5" fill="#F1F5F9">Followers miss heartbeats; timeout fires.</text>
+  <rect x="586" y="236" width="228" height="24" rx="12" fill="#0B1220" stroke="#F87171" stroke-width="1.2"/>
+  <text x="700" y="253" font-size="11.5" fill="#F87171" font-weight="600" text-anchor="middle">T1 unavailable</text>
+  <rect x="30" y="288" width="260" height="186" rx="10" fill="#14243A" stroke="#1E3350" stroke-width="1.2"/>
+  <text x="46" y="314" font-size="13.5" fill="#FFFFFF" font-weight="700">4  Election</text>
+  <rect x="50" y="332" width="64" height="62" rx="6" fill="#3B1C24" stroke="#F87171" stroke-width="1.2"/>
+  <text x="82" y="354" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 1</text>
+  <text x="82" y="374" font-size="10.5" fill="#F87171" font-weight="600" text-anchor="middle">down</text>
+  <rect x="130" y="332" width="64" height="62" rx="6" fill="#1B3152" stroke="#FBBF24" stroke-width="1.2"/>
+  <text x="162" y="354" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 2</text>
+  <text x="162" y="374" font-size="10.5" fill="#FBBF24" font-weight="600" text-anchor="middle">candidate</text>
+  <rect x="210" y="332" width="64" height="62" rx="6" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="242" y="354" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 3</text>
+  <text x="242" y="374" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">follower</text>
+  <line x1="196" y1="363" x2="208" y2="363" stroke="#FBBF24" stroke-width="1.6" marker-end="url(#y)"/>
+  <text x="46" y="422" font-size="11.5" fill="#F1F5F9">Node 2 becomes candidate, asks for votes.</text>
+  <rect x="46" y="436" width="228" height="24" rx="12" fill="#0B1220" stroke="#FBBF24" stroke-width="1.2"/>
+  <text x="160" y="453" font-size="11.5" fill="#FBBF24" font-weight="600" text-anchor="middle">T1 unavailable</text>
+  <rect x="300" y="288" width="260" height="186" rx="10" fill="#14243A" stroke="#1E3350" stroke-width="1.2"/>
+  <text x="316" y="314" font-size="13.5" fill="#FFFFFF" font-weight="700">5  New leader</text>
+  <rect x="320" y="332" width="64" height="62" rx="6" fill="#3B1C24" stroke="#F87171" stroke-width="1.2"/>
+  <text x="352" y="354" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 1</text>
+  <text x="352" y="374" font-size="10.5" fill="#F87171" font-weight="600" text-anchor="middle">down</text>
+  <rect x="400" y="332" width="64" height="62" rx="6" fill="#2563EB" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="432" y="354" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 2</text>
+  <text x="432" y="374" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">leader</text>
+  <rect x="480" y="332" width="64" height="62" rx="6" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="512" y="354" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 3</text>
+  <text x="512" y="374" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">follower</text>
+  <line x1="466" y1="363" x2="478" y2="363" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="316" y="422" font-size="11.5" fill="#F1F5F9">Node 2 wins 2 of 3 votes; lease is acquired.</text>
+  <rect x="316" y="436" width="228" height="24" rx="12" fill="#0B1220" stroke="#34D399" stroke-width="1.2"/>
+  <text x="430" y="453" font-size="11.5" fill="#34D399" font-weight="600" text-anchor="middle">T1 available again</text>
+  <rect x="570" y="288" width="260" height="186" rx="10" fill="#14243A" stroke="#1E3350" stroke-width="1.2"/>
+  <text x="586" y="314" font-size="13.5" fill="#FFFFFF" font-weight="700">6  Recovery</text>
+  <rect x="590" y="332" width="64" height="62" rx="6" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="622" y="354" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 1</text>
+  <text x="622" y="374" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">follower</text>
+  <rect x="670" y="332" width="64" height="62" rx="6" fill="#2563EB" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="702" y="354" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 2</text>
+  <text x="702" y="374" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">leader</text>
+  <rect x="750" y="332" width="64" height="62" rx="6" fill="#1B3152" stroke="#64748B" stroke-width="1.2"/>
+  <text x="782" y="354" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Node 3</text>
+  <text x="782" y="374" font-size="10.5" fill="#F1F5F9" font-weight="600" text-anchor="middle">follower</text>
+  <line x1="736" y1="363" x2="748" y2="363" stroke="#60A5FA" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="586" y="422" font-size="11.5" fill="#F1F5F9">I/O resumes; Node 1 rejoins as a follower.</text>
+  <rect x="586" y="436" width="228" height="24" rx="12" fill="#0B1220" stroke="#34D399" stroke-width="1.2"/>
+  <text x="700" y="453" font-size="11.5" fill="#34D399" font-weight="600" text-anchor="middle">reads and writes served</text>
+  <text x="430" y="498" font-size="12" fill="#94A3B8" text-anchor="middle">Per the YugabyteDB docs a new tablet leader is typically elected in about 2 seconds; tablets led elsewhere are unaffected.</text>
+</svg>

@@ -7,36 +7,36 @@
     <clipPath id="l4"><rect x="0" y="120" height="24" width="0"><animate attributeName="width" values="0;0;860;860;0" keyTimes="0;0.28;0.38;0.97;1" dur="10s" repeatCount="indefinite"/></rect></clipPath>
   </defs>
 
-  <rect width="860" height="360" rx="12" fill="#0f0d1f"/>
-  <rect width="860" height="34" rx="12" fill="#1d1938"/>
-  <rect y="22" width="860" height="12" fill="#1d1938"/>
-  <circle cx="22" cy="17" r="6" fill="#e5484d"/>
-  <circle cx="42" cy="17" r="6" fill="#f5c518"/>
-  <circle cx="62" cy="17" r="6" fill="#4cd38a"/>
-  <text x="430" y="22" fill="#9d96c9" font-size="13" text-anchor="middle">ysqlsh · ybu_demo</text>
+  <rect width="860" height="360" rx="12" fill="#0B1220"/>
+  <rect width="860" height="34" rx="12" fill="#14243A"/>
+  <rect y="22" width="860" height="12" fill="#14243A"/>
+  <circle cx="22" cy="17" r="6" fill="#F87171"/>
+  <circle cx="42" cy="17" r="6" fill="#FBBF24"/>
+  <circle cx="62" cy="17" r="6" fill="#34D399"/>
+  <text x="430" y="22" fill="#94A3B8" font-size="13" text-anchor="middle">ysqlsh · ybu_demo</text>
 
-  <g fill="#e8e6f3">
-    <text x="24" y="72" clip-path="url(#l1)"><tspan fill="#ff6e42">ybu_demo=&gt;</tspan> <tspan fill="#c792ea">SELECT</tspan> category, <tspan fill="#82aaff">count</tspan>(*) <tspan fill="#c792ea">AS</tspan> jumlah,</text>
-    <text x="109" y="94" clip-path="url(#l2)"><tspan fill="#82aaff">round</tspan>(<tspan fill="#82aaff">avg</tspan>(price)::numeric, <tspan fill="#f78c6c">2</tspan>) <tspan fill="#c792ea">AS</tspan> rata_harga</text>
-    <text x="109" y="116" clip-path="url(#l3)"><tspan fill="#c792ea">FROM</tspan> tbl_products</text>
-    <text x="109" y="138" clip-path="url(#l4)"><tspan fill="#c792ea">GROUP BY</tspan> category <tspan fill="#c792ea">ORDER BY</tspan> jumlah <tspan fill="#c792ea">DESC</tspan>;</text>
+  <g fill="#F1F5F9">
+    <text x="24" y="72" clip-path="url(#l1)"><tspan fill="#60A5FA">ybu_demo=&gt;</tspan> <tspan fill="#A5B4FC">SELECT</tspan> category, <tspan fill="#7DD3FC">count</tspan>(*) <tspan fill="#A5B4FC">AS</tspan> jumlah,</text>
+    <text x="109" y="94" clip-path="url(#l2)"><tspan fill="#7DD3FC">round</tspan>(<tspan fill="#7DD3FC">avg</tspan>(price)::numeric, <tspan fill="#FBBF24">2</tspan>) <tspan fill="#A5B4FC">AS</tspan> rata_harga</text>
+    <text x="109" y="116" clip-path="url(#l3)"><tspan fill="#A5B4FC">FROM</tspan> tbl_products</text>
+    <text x="109" y="138" clip-path="url(#l4)"><tspan fill="#A5B4FC">GROUP BY</tspan> category <tspan fill="#A5B4FC">ORDER BY</tspan> jumlah <tspan fill="#A5B4FC">DESC</tspan>;</text>
   </g>
 
   <!-- kursor -->
-  <rect x="24" y="148" width="9" height="16" fill="#ff6e42" opacity="0">
+  <rect x="24" y="148" width="9" height="16" fill="#60A5FA" opacity="0">
     <animate attributeName="opacity" values="0;0;1;0;1;0;0" keyTimes="0;0.38;0.41;0.44;0.47;0.5;1" dur="10s" repeatCount="indefinite"/>
   </rect>
 
   <!-- hasil -->
-  <g fill="#e8e6f3" opacity="0">
+  <g fill="#F1F5F9" opacity="0">
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.53;0.97;1" dur="10s" repeatCount="indefinite"/>
-    <g stroke="#5a5485" stroke-width="1"><line x1="24" y1="190" x2="355" y2="190"/><line x1="150" y1="166" x2="150" y2="286"/><line x1="240" y1="166" x2="240" y2="286"/></g>
-    <g fill="#9d96c9"><text x="32" y="180">category</text><text x="225" y="180" text-anchor="end">jumlah</text><text x="345" y="180" text-anchor="end">rata_harga</text></g>
+    <g stroke="#475569" stroke-width="1"><line x1="24" y1="190" x2="355" y2="190"/><line x1="150" y1="166" x2="150" y2="286"/><line x1="240" y1="166" x2="240" y2="286"/></g>
+    <g fill="#94A3B8"><text x="32" y="180">category</text><text x="225" y="180" text-anchor="end">jumlah</text><text x="345" y="180" text-anchor="end">rata_harga</text></g>
     <text x="32" y="212">Doohickey</text><text x="225" y="212" text-anchor="end">6</text><text x="345" y="212" text-anchor="end">68.19</text>
     <text x="32" y="232">Gizmo</text><text x="225" y="232" text-anchor="end">4</text><text x="345" y="232" text-anchor="end">53.42</text>
     <text x="32" y="252">Widget</text><text x="225" y="252" text-anchor="end">3</text><text x="345" y="252" text-anchor="end">36.17</text>
     <text x="32" y="272">Gadget</text><text x="225" y="272" text-anchor="end">2</text><text x="345" y="272" text-anchor="end">85.52</text>
-    <text x="24" y="306"><tspan fill="#9d96c9">(4 rows)</tspan></text>
-    <text x="24" y="334"><tspan fill="#ff6e42">ybu_demo=&gt;</tspan></text>
+    <text x="24" y="306"><tspan fill="#94A3B8">(4 rows)</tspan></text>
+    <text x="24" y="334"><tspan fill="#60A5FA">ybu_demo=&gt;</tspan></text>
   </g>
 </svg>
