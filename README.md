@@ -5,7 +5,7 @@ Repo ini berisi kredensial yang saya dapatkan dari [Yugabyte University](https:/
 | Nama | Danish Vesa Bintang Parikesit |
 |---|---|
 | NIM | 235410036 |
-| Kelas | IF-1, Semester Ganjil 2026 |
+| Kelas | IF-1, Semester 7 (Ganjil 2026/2027) |
 | Dosen | Bambang Purnomosidi D.P. |
 | Total kredensial | 8 (7 Practitioner, 1 Administrator) |
 
