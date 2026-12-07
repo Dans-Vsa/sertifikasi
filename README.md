@@ -77,28 +77,11 @@ Database relasional biasa menaikkan kapasitas dengan memperbesar satu server (*s
 
 Setiap tabel dipecah menjadi beberapa **tablet**. Contoh di bawah: satu tabel dibagi menjadi tiga tablet dan disebar ke tiga node. Tiap tablet disalin ke beberapa node sesuai *replication factor* (umumnya 3). Konsistensi antar salinan dijaga dengan algoritma konsensus **Raft**: satu salinan menjadi leader, dan sebuah write dianggap berhasil setelah disetujui mayoritas salinan.
 
-```mermaid
-flowchart LR
-    subgraph N1[Node 1]
-        direction TB
-        A1[Tablet 1 · leader]
-        B1[Tablet 2]
-        C1[Tablet 3]
-    end
-    subgraph N2[Node 2]
-        direction TB
-        A2[Tablet 1]
-        B2[Tablet 2 · leader]
-        C2[Tablet 3]
-    end
-    subgraph N3[Node 3]
-        direction TB
-        A3[Tablet 1]
-        B3[Tablet 2]
-        C3[Tablet 3 · leader]
-    end
-    A1 -. Raft .- A2 -. Raft .- A3
-```
+| | Node 1 | Node 2 | Node 3 |
+|---|:-:|:-:|:-:|
+| Tablet 1 | **leader** | follower | follower |
+| Tablet 2 | follower | **leader** | follower |
+| Tablet 3 | follower | follower | **leader** |
 
 Dengan replication factor 3, cluster tetap bisa melayani read dan write walaupun satu node mati, karena dua salinan yang tersisa masih mayoritas.
 
