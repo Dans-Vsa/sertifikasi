@@ -101,7 +101,7 @@ Kapasitas YugabyteDB dinaikkan dengan menambah node. Begitu node baru masuk, loa
 
 ### Sharding dan replikasi
 
-Setiap tabel dipecah menjadi beberapa **tablet**. Secara default YugabyteDB memakai *hash sharding*: nilai primary key di-hash, lalu baris disimpan di tablet yang memegang rentang hash tersebut.
+Setiap tabel dipecah menjadi beberapa **tablet**. Secara default YugabyteDB memakai *hash sharding*: nilai primary key di-hash, lalu baris disimpan di tablet yang memegang rentang hash tersebut. Ruang hash-nya 16-bit, ditulis dalam heksadesimal dari `0x0000` sampai `0xFFFF` (65.536 nilai), dan dibagi rata ke semua tablet.
 
 <p align="center">
   <img src="assets/sharding.svg" alt="Animasi hash sharding: baris di-hash lalu masuk ke tablet" width="100%">
@@ -147,7 +147,13 @@ Kalau node yang memegang leader mati, follower tidak lagi menerima heartbeat. Sa
 
 ## Contoh query YSQL
 
-Latihan YSQL memakai database contoh `ybu_demo` dengan tabel produk, user, pesanan, dan ulasan.
+Latihan YSQL memakai database contoh `ybu_demo` dengan tabel produk, user, pesanan, dan ulasan. Contoh di bawah menghitung jumlah produk dan rata-rata harga per kategori dari data latihan:
+
+<p align="center">
+  <img src="assets/ysql-terminal.svg" alt="Animasi query agregasi YSQL di ysqlsh beserta hasilnya" width="100%">
+</p>
+
+Query lain yang dipakai di latihan:
 
 <details>
 <summary><b>Membuat tabel</b></summary>

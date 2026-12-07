@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14" xml:space="preserve">
+  <!-- Query agregasi di ysqlsh: diketik baris per baris lalu hasilnya muncul. Siklus 10 detik. -->
+  <defs>
+    <clipPath id="l1"><rect x="0" y="54" height="24" width="0"><animate attributeName="width" values="0;0;860;860;0" keyTimes="0;0.02;0.12;0.97;1" dur="10s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="l2"><rect x="0" y="76" height="24" width="0"><animate attributeName="width" values="0;0;860;860;0" keyTimes="0;0.12;0.22;0.97;1" dur="10s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="l3"><rect x="0" y="98" height="24" width="0"><animate attributeName="width" values="0;0;860;860;0" keyTimes="0;0.22;0.28;0.97;1" dur="10s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="l4"><rect x="0" y="120" height="24" width="0"><animate attributeName="width" values="0;0;860;860;0" keyTimes="0;0.28;0.38;0.97;1" dur="10s" repeatCount="indefinite"/></rect></clipPath>
+  </defs>
+
+  <rect width="860" height="360" rx="12" fill="#0f0d1f"/>
+  <rect width="860" height="34" rx="12" fill="#1d1938"/>
+  <rect y="22" width="860" height="12" fill="#1d1938"/>
+  <circle cx="22" cy="17" r="6" fill="#e5484d"/>
+  <circle cx="42" cy="17" r="6" fill="#f5c518"/>
+  <circle cx="62" cy="17" r="6" fill="#4cd38a"/>
+  <text x="430" y="22" fill="#9d96c9" font-size="13" text-anchor="middle">ysqlsh · ybu_demo</text>
+
+  <g fill="#e8e6f3">
+    <text x="24" y="72" clip-path="url(#l1)"><tspan fill="#ff6e42">ybu_demo=&gt;</tspan> <tspan fill="#c792ea">SELECT</tspan> category, <tspan fill="#82aaff">count</tspan>(*) <tspan fill="#c792ea">AS</tspan> jumlah,</text>
+    <text x="24" y="94" clip-path="url(#l2)">           <tspan fill="#82aaff">round</tspan>(<tspan fill="#82aaff">avg</tspan>(price)::numeric, <tspan fill="#f78c6c">2</tspan>) <tspan fill="#c792ea">AS</tspan> rata_harga</text>
+    <text x="24" y="116" clip-path="url(#l3)">           <tspan fill="#c792ea">FROM</tspan> tbl_products</text>
+    <text x="24" y="138" clip-path="url(#l4)">           <tspan fill="#c792ea">GROUP BY</tspan> category <tspan fill="#c792ea">ORDER BY</tspan> jumlah <tspan fill="#c792ea">DESC</tspan>;</text>
+  </g>
+
+  <!-- kursor -->
+  <rect x="24" y="148" width="9" height="16" fill="#ff6e42" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0;1;0;0" keyTimes="0;0.38;0.41;0.44;0.47;0.5;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- hasil -->
+  <g fill="#e8e6f3" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.53;0.97;1" dur="10s" repeatCount="indefinite"/>
+    <text x="24" y="180"><tspan fill="#9d96c9">  category  | jumlah | rata_harga</tspan></text>
+    <text x="24" y="200"><tspan fill="#5a5485"> -----------+--------+------------</tspan></text>
+    <text x="24" y="220">  Doohickey  |      6 |      68.19</text>
+    <text x="24" y="240">  Gizmo      |      4 |      53.42</text>
+    <text x="24" y="260">  Widget     |      3 |      36.17</text>
+    <text x="24" y="280">  Gadget     |      2 |      85.52</text>
+    <text x="24" y="304"><tspan fill="#9d96c9"> (4 rows)</tspan></text>
+    <text x="24" y="334"><tspan fill="#ff6e42">ybu_demo=&gt;</tspan></text>
+  </g>
+</svg>
