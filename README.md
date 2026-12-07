@@ -5,7 +5,9 @@
 <p align="center">
   <a href="#kredensial">Kredensial</a> &nbsp;·&nbsp;
   <a href="#materi">Materi</a> &nbsp;·&nbsp;
-  <a href="#cara-kerja-write-raft">Animasi Raft</a> &nbsp;·&nbsp;
+  <a href="#sharding-dan-replikasi">Sharding</a> &nbsp;·&nbsp;
+  <a href="#cara-kerja-write-raft">Raft</a> &nbsp;·&nbsp;
+  <a href="#saat-node-mati-failover">Failover</a> &nbsp;·&nbsp;
   <a href="#contoh-query-ysql">Query YSQL</a> &nbsp;·&nbsp;
   <a href="#referensi">Referensi</a>
 </p>
@@ -99,7 +101,13 @@ Kapasitas YugabyteDB dinaikkan dengan menambah node. Begitu node baru masuk, loa
 
 ### Sharding dan replikasi
 
-Setiap tabel dipecah menjadi beberapa **tablet**. Tiap tablet disalin ke beberapa node sesuai *replication factor* (umumnya 3), dan leader tiap tablet disebar ke node yang berbeda:
+Setiap tabel dipecah menjadi beberapa **tablet**. Secara default YugabyteDB memakai *hash sharding*: nilai primary key di-hash, lalu baris disimpan di tablet yang memegang rentang hash tersebut.
+
+<p align="center">
+  <img src="assets/sharding.svg" alt="Animasi hash sharding: baris di-hash lalu masuk ke tablet" width="100%">
+</p>
+
+Tiap tablet disalin ke beberapa node sesuai *replication factor* (umumnya 3), dan leader tiap tablet disebar ke node yang berbeda:
 
 | | Node 1 | Node 2 | Node 3 |
 |---|:-:|:-:|:-:|
@@ -115,6 +123,14 @@ Konsistensi antar salinan dijaga dengan algoritma konsensus **Raft**. Write diki
 
 <p align="center">
   <img src="assets/raft-write.svg" alt="Animasi alur write Raft: client, leader, dua follower" width="100%">
+</p>
+
+### Saat node mati (failover)
+
+Kalau node yang memegang leader mati, follower tidak lagi menerima heartbeat. Salah satu follower mencalonkan diri, dan begitu mendapat suara mayoritas ia menjadi leader baru. Prosesnya otomatis, biasanya hanya beberapa detik, dan aplikasi tetap bisa membaca dan menulis.
+
+<p align="center">
+  <img src="assets/failover.svg" alt="Animasi failover: leader mati, leader baru dipilih lewat Raft" width="100%">
 </p>
 
 ### Komponen cluster
