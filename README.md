@@ -2,9 +2,8 @@
 
 Repo ini berisi kredensial yang saya dapatkan dari [Yugabyte University](https://university.yugabyte.com/) sebagai tugas mata kuliah Sistem Terdistribusi dan Terdesentralisasi, topik Basis Data Terdistribusi: Studi Kasus YugabyteDB.
 
-| | |
-|---|---|
 | Nama | Danish Vesa Bintang Parikesit |
+|---|---|
 | NIM | 235410036 |
 | Kelas | IF-1, Semester Ganjil 2026 |
 | Dosen | Bambang Purnomosidi D.P. |
