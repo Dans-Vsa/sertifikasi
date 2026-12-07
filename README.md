@@ -15,12 +15,14 @@ Kumpulan sertifikasi dari [Yugabyte University](https://university.yugabyte.com/
 | No | Track / Course | Tanggal | Sertifikat | Verifikasi |
 |---|---|---|---|---|
 | 1 | Practitioner: Introduction to Distributed SQL (UCF100) | 2026-12-07 | [Badge](certificates/01-introduction-to-distributed-sql.png) | [Verifikasi](https://www.credential.net/c00bfc14-cfcc-40c5-95bd-7b28b96e4159) |
+| 2 | Practitioner: Introduction to YugabyteDB (UCF101) | 2026-12-07 | [Badge](certificates/02-introduction-to-yugabytedb.png) | [Verifikasi](https://www.credential.net/04b165c6-000f-4ce7-bb45-c983a740b9b3) |
 
 <!-- Tambah baris per sertifikat. Simpan file di folder certificates/ -->
 
 ## 🖼️ Preview
 
 <img src="certificates/01-introduction-to-distributed-sql.png" alt="Introduction to Distributed SQL" width="200">
+<img src="certificates/02-introduction-to-yugabytedb.png" alt="Introduction to YugabyteDB" width="200">
 
 ## 📝 Catatan Belajar
 
