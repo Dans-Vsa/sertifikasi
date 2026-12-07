@@ -1,87 +1,87 @@
-# Technical notes
+# Catatan teknis
 
-Longer notes behind the README's *Technical knowledge* section. Each section ends with its sources. The primary reference is the official YugabyteDB documentation, as checked on 7 December 2026. Back to the [README](../README.md).
+Catatan lengkap di balik bagian *Materi* di README. Tiap bagian diakhiri dengan sumbernya. Rujukan utamanya adalah dokumentasi resmi YugabyteDB, dicek pada 7 Desember 2026. Kembali ke [README](../README.md).
 
-## 1. Two layers per node
+## 1. Dua lapisan di tiap node
 
-Every YugabyteDB node runs a **YB-TServer** process, which hosts two layers.
+Setiap node YugabyteDB menjalankan proses **YB-TServer** yang berisi dua lapisan.
 
-| Layer | What it does |
+| Lapisan | Tugasnya |
 |---|---|
-| **Query layer (YQL)** | Accepts client connections. YSQL reuses PostgreSQL's parser, planner and executor; YCQL implements the Cassandra Query Language. The layer is stateless, so any node can serve any query. |
-| **DocDB** | Distributed document store underneath. Holds tablets, replicates them with Raft, and stores data in a RocksDB-based engine on each node. |
+| **Query layer (YQL)** | Menerima koneksi klien. YSQL memakai ulang parser, planner, dan executor PostgreSQL; YCQL mengimplementasikan Cassandra Query Language. Lapisan ini tidak menyimpan state, jadi node mana pun bisa melayani query apa pun. |
+| **DocDB** | Penyimpanan dokumen terdistribusi di bawahnya. Menyimpan tablet, mereplikasinya dengan Raft, dan menyimpan data di engine berbasis RocksDB di tiap node. |
 
-A query arriving at node A for a row whose tablet leader is on node B is forwarded by node A's query layer to B. The client does not need to know where data lives.
+Kalau node A menerima query untuk baris yang leader tablet-nya ada di node B, query layer di node A meneruskannya ke B. Klien tidak perlu tahu di mana datanya berada.
 
-Sources: [Architecture overview](https://docs.yugabyte.com/stable/architecture/), [Key concepts](https://docs.yugabyte.com/stable/architecture/key-concepts/).
+Sumber: [Architecture overview](https://docs.yugabyte.com/stable/architecture/), [Key concepts](https://docs.yugabyte.com/stable/architecture/key-concepts/).
 
 ## 2. YB-Master vs YB-TServer
 
 | | YB-Master | YB-TServer |
 |---|---|---|
-| Count | Usually 3 per cluster (one per fault domain), a Raft group with one leader | One per node |
-| Stores | System catalog: tables, schemas, users, permissions, tablet → TServer map | User data in tablet replicas |
-| Handles | DDL, tablet creation, placement and cluster balancing, re-replication after failures | Client queries, reads and writes, Raft replication of its tablets |
-| On the I/O path? | No | Yes |
+| Jumlah | Biasanya 3 per cluster (satu per fault domain), membentuk grup Raft dengan satu leader | Satu per node |
+| Menyimpan | System catalog: tabel, skema, user, hak akses, peta tablet → TServer | Data pengguna dalam replika tablet |
+| Menangani | DDL, pembuatan tablet, penempatan dan load balancing, replikasi ulang setelah gagal | Query klien, baca-tulis, replikasi Raft untuk tablet-nya |
+| Ada di jalur I/O? | Tidak | Ya |
 
-TServers send heartbeats to the master leader, reporting that they are alive and which tablets they host. The master leader uses those reports to place new tablet replicas, move replicas when nodes join, and re-create replicas when a node stays down.
+TServer mengirim heartbeat ke master leader untuk melaporkan bahwa ia hidup dan tablet apa saja yang dipegangnya. Dari laporan itu master leader menentukan penempatan replika tablet baru, memindahkan replika saat ada node baru, dan membuat ulang replika kalau sebuah node mati terlalu lama.
 
-Sources: [YB-Master](https://docs.yugabyte.com/stable/architecture/yb-master/), [Key concepts](https://docs.yugabyte.com/stable/architecture/key-concepts/).
+Sumber: [YB-Master](https://docs.yugabyte.com/stable/architecture/yb-master/), [Key concepts](https://docs.yugabyte.com/stable/architecture/key-concepts/).
 
 ## 3. Sharding
 
-| | Hash sharding (default for YSQL) | Range sharding |
+| | Hash sharding (default di YSQL) | Range sharding |
 |---|---|---|
-| How a row is placed | Hash of the shard key into `0x0000`–`0xFFFF`; each tablet owns one slice | Rows sorted by key; each tablet owns one key range |
-| Strength | Even distribution, no hot spot from sequential keys | Efficient range scans and `ORDER BY` on the key |
-| Weakness | Range scans touch every tablet | Sequential inserts can concentrate on one tablet |
+| Cara baris ditempatkan | Shard key di-hash ke `0x0000`–`0xFFFF`; tiap tablet memegang satu potong rentang | Baris diurutkan menurut key; tiap tablet memegang satu rentang key |
+| Kelebihan | Data tersebar rata, tidak ada hot spot dari key yang berurutan | Range scan dan `ORDER BY` pada key jadi efisien |
+| Kekurangan | Range scan harus menyentuh semua tablet | Insert berurutan bisa menumpuk di satu tablet |
 
-The hash space is 2 bytes, so the maximum number of tablets for a hash-sharded table is about 64 thousand. Tablets **split automatically** when they pass a size threshold, and the new tablets can be moved to other nodes.
+Ruang hash-nya 2 byte, jadi tabel dengan hash sharding bisa punya sampai sekitar 64 ribu tablet. Tablet **terpecah otomatis** begitu melewati batas ukuran tertentu, dan tablet hasil pecahan bisa dipindah ke node lain.
 
-Sources: [Sharding](https://docs.yugabyte.com/stable/architecture/docdb-sharding/sharding/), [Tablet splitting](https://docs.yugabyte.com/stable/architecture/docdb-sharding/tablet-splitting/).
+Sumber: [Sharding](https://docs.yugabyte.com/stable/architecture/docdb-sharding/sharding/), [Tablet splitting](https://docs.yugabyte.com/stable/architecture/docdb-sharding/tablet-splitting/).
 
-## 4. Replication with Raft
+## 4. Replikasi dengan Raft
 
-- Each tablet's RF replicas form a Raft group: one leader and RF − 1 followers.
-- **Writes:**
-  1. The leader appends the write to its Raft log and sends it to the followers.
-  2. The entry commits once a majority has persisted it.
-  3. The write is then applied to DocDB and acknowledged to the client.
-- **Reads:** strongly consistent reads are served by the leader. The leader uses **leader leases** to be sure no newer leader exists, so it can answer without a round-trip to the followers.
-- **Fault tolerance:** RF = 2f + 1 survives *f* failed replicas. RF 3 survives one, RF 5 survives two.
+- RF replika tiap tablet membentuk satu grup Raft: satu leader dan RF − 1 follower.
+- **Write:**
+  1. Leader menambahkan write ke log Raft-nya dan mengirimnya ke follower.
+  2. Entri di-commit begitu mayoritas sudah menyimpannya.
+  3. Write lalu diterapkan ke DocDB dan klien diberi tahu bahwa write berhasil.
+- **Read:** read yang konsisten kuat dilayani leader. Leader memakai **leader lease** untuk memastikan tidak ada leader yang lebih baru, jadi ia bisa menjawab tanpa harus bertanya ke follower dulu.
+- **Toleransi kegagalan:** RF = 2f + 1 bertahan dari *f* replika yang gagal. RF 3 tahan satu, RF 5 tahan dua.
 
-Sources: [Raft replication](https://docs.yugabyte.com/stable/architecture/docdb-replication/replication/), [Single-row transactions: leader leases](https://docs.yugabyte.com/stable/architecture/transactions/single-row-transactions/), [The Raft paper](https://raft.github.io/raft.pdf).
+Sumber: [Raft replication](https://docs.yugabyte.com/stable/architecture/docdb-replication/replication/), [Single-row transactions: leader leases](https://docs.yugabyte.com/stable/architecture/transactions/single-row-transactions/), [Paper Raft](https://raft.github.io/raft.pdf).
 
-## 5. Leader election and failover
+## 5. Pemilihan leader dan failover
 
-1. A leader sends periodic heartbeats. A follower that misses them for an election timeout becomes a **candidate**, increments the term, and sends `RequestVote`.
-2. A replica votes for at most one candidate per term, and only if the candidate's log is at least as up to date as its own. This is why a committed entry, which a majority already holds, can never be lost.
-3. The candidate with a majority becomes leader. Before serving, it waits for the previous leader's lease to expire.
-4. Requests to the affected tablet pause briefly and then resume. The documentation states that a new leader is elected in about two seconds, and that in-flight transactions resume afterwards with somewhat higher latency.
-5. If the failed node stays down, the master re-replicates its tablets to other nodes to restore RF. If it returns, it catches up as a follower.
+1. Leader mengirim heartbeat berkala. Follower yang tidak menerimanya selama *election timeout* menjadi **kandidat**, menaikkan term, lalu mengirim `RequestVote`.
+2. Tiap replika memberi paling banyak satu suara per term, dan hanya kalau log kandidat minimal sama baru dengan log-nya sendiri. Karena itu entri yang sudah commit, yang dipegang mayoritas, tidak mungkin hilang.
+3. Kandidat yang mendapat mayoritas menjadi leader. Sebelum melayani request, ia menunggu lease leader lama habis.
+4. Request ke tablet yang terdampak tertahan sebentar lalu lanjut. Menurut dokumentasi, leader baru terpilih dalam sekitar dua detik, dan transaksi yang sedang berjalan dilanjutkan sesudahnya dengan latensi sedikit lebih tinggi.
+5. Kalau node yang gagal tetap mati, master mereplikasi ulang tablet-nya ke node lain supaya jumlah replika kembali sesuai RF. Kalau node itu kembali, ia menyusul sebagai follower.
 
-**What this does not cover:** losing a *majority* of a tablet's replicas, for example two of three nodes with RF 3. In that case the tablet becomes unavailable until replicas recover. Timings also depend on configuration and the type of failure.
+**Yang tidak tercakup:** kehilangan *mayoritas* replika sebuah tablet, misalnya dua dari tiga node pada RF 3. Dalam kasus itu tablet tidak bisa diakses sampai replikanya pulih. Durasi tiap tahap juga tergantung konfigurasi dan jenis gangguannya.
 
-Sources: [Distributed transactions: impact of failures](https://docs.yugabyte.com/stable/architecture/transactions/distributed-txns/), [Raft paper](https://raft.github.io/raft.pdf).
+Sumber: [Distributed transactions: impact of failures](https://docs.yugabyte.com/stable/architecture/transactions/distributed-txns/), [Paper Raft](https://raft.github.io/raft.pdf).
 
-## 6. YSQL and PostgreSQL compatibility
+## 6. Kompatibilitas YSQL dan PostgreSQL
 
-- YSQL speaks the PostgreSQL wire protocol (default port 5433), so standard PostgreSQL drivers and tools work. `ysqlsh` is a build of `psql`.
-- It reuses PostgreSQL's query layer, so SQL syntax, data types, joins, subqueries, aggregates and window functions behave as in PostgreSQL. Every example in the README is plain PostgreSQL SQL.
-- Practical differences come from distribution:
-  - The primary key decides sharding.
-  - Very small tables can be **colocated** in one tablet to avoid cross-node overhead.
-  - Some PostgreSQL features and extensions are not supported. Check the YSQL documentation for the current list.
+- YSQL memakai wire protocol PostgreSQL (port default 5433), jadi driver dan tool PostgreSQL standar bisa langsung dipakai. `ysqlsh` adalah versi `psql`.
+- Karena memakai ulang query layer PostgreSQL, sintaks SQL, tipe data, join, subquery, agregat, dan window function bekerja seperti di PostgreSQL. Semua contoh di README adalah SQL PostgreSQL biasa.
+- Perbedaan praktisnya datang dari sifat terdistribusi:
+  - Primary key menentukan cara data di-shard.
+  - Tabel yang sangat kecil bisa di-**colocate** dalam satu tablet supaya tidak ada overhead antar node.
+  - Sebagian fitur dan extension PostgreSQL belum didukung. Daftar terbarunya ada di dokumentasi YSQL.
 
-Sources: [YSQL API](https://docs.yugabyte.com/stable/api/ysql/).
+Sumber: [YSQL API](https://docs.yugabyte.com/stable/api/ysql/).
 
-## 7. Corrections made during this documentation
+## 7. Koreksi selama menyusun dokumentasi ini
 
-Earlier versions of this repository stated a few things too strongly. They are corrected here and in the README.
+Versi awal repo ini menyatakan beberapa hal terlalu kuat. Semuanya sudah diperbaiki di sini dan di README.
 
-| Earlier claim | Why it was inaccurate | Corrected statement |
+| Pernyataan awal | Kenapa kurang tepat | Pernyataan yang benar |
 |---|---|---|
-| "YB-Master runs on every node" | Masters form a small Raft group, usually 3 per cluster; only TServers run on every node | YB-Master: usually 3 per cluster |
-| Failover happens "without downtime" | Requests to the affected tablet pause during the election, which takes about 2 s according to the docs | Short pause for the affected tablets, then requests resume |
-| "A load balancer moves tablets to the new node" | There is no separate load balancer; the YB-Master leader's cluster balancer does it | The YB-Master cluster balancer moves tablet replicas |
-| "All nodes accept writes" | Any node accepts a client's write, but each row is written through the leader of its tablet | Any node accepts the request; the write goes through the tablet leader |
+| "YB-Master berjalan di setiap node" | Master membentuk grup Raft kecil, biasanya 3 per cluster; yang ada di setiap node hanya TServer | YB-Master: biasanya 3 per cluster |
+| Failover terjadi "tanpa downtime" | Request ke tablet yang terdampak tertahan selama pemilihan, yang menurut dokumentasi butuh ±2 detik | Ada jeda singkat untuk tablet yang terdampak, lalu request lanjut |
+| "Load balancer memindahkan tablet ke node baru" | Tidak ada load balancer terpisah; yang memindahkan adalah YB-Master leader | YB-Master memindahkan replika tablet |
+| "Semua node menerima write" | Node mana pun menerima request write, tapi tiap baris ditulis lewat leader tablet-nya | Node mana pun menerima request; write-nya lewat leader tablet |

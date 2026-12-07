@@ -1,70 +1,70 @@
-# Learning journey
+# Alur belajar
 
-How the courses build on each other, and what each one changed in how I think about databases. All credentials were issued on 7 December 2026, so this follows the order of the material, not the timestamps. Back to the [README](../README.md).
+Bagaimana course-course ini saling menyambung, dan apa yang berubah dari cara saya memandang database setelah tiap course. Semua kredensial terbit pada 7 Desember 2026, jadi urutan di sini mengikuti materi, bukan waktu terbit. Kembali ke [README](../README.md).
 
-## Stage 1 · Why distributed SQL (UCF100)
+## Tahap 1 · Kenapa distributed SQL (UCF100)
 
-**Question:** why is one database server not enough for a cloud-native application?
+**Pertanyaan:** kenapa satu server database tidak cukup untuk aplikasi cloud-native?
 
-- Scaling up hits a hardware ceiling, and a single primary is a single point of failure.
-- NoSQL systems scale out but historically gave up SQL, joins and strong consistency.
-- Distributed SQL tries to keep both: SQL and ACID transactions on a system that scales out.
+- Scale up akhirnya mentok di batas hardware, dan satu primary adalah *single point of failure*.
+- Sistem NoSQL bisa scale out, tapi dulu harus mengorbankan SQL, join, dan konsistensi kuat.
+- Distributed SQL mencoba mendapatkan keduanya: SQL dan transaksi ACID di sistem yang bisa scale out.
 
-**Takeaway:** the goal is not "more servers" but *resilience and scale without giving up correctness*.
+**Pelajaran:** tujuannya bukan sekadar "server lebih banyak", tapi *tahan gagal dan bisa tumbuh tanpa mengorbankan kebenaran data*.
 
-## Stage 2 · How YugabyteDB is built (UCF101)
+## Tahap 2 · Cara YugabyteDB dibangun (UCF101)
 
-**Question:** how can SQL run on many machines and stay consistent?
+**Pertanyaan:** bagaimana SQL bisa jalan di banyak mesin dan tetap konsisten?
 
-- Two layers: a PostgreSQL-based **query layer** and the **DocDB** storage layer.
-- Tables are split into **tablets**, and each tablet is replicated with **Raft**.
-- **YB-Master** keeps metadata; **YB-TServer** stores data and serves queries.
+- Ada dua lapisan: **query layer** berbasis PostgreSQL dan storage layer **DocDB**.
+- Tabel dipecah menjadi **tablet**, dan tiap tablet direplikasi dengan **Raft**.
+- **YB-Master** menyimpan metadata; **YB-TServer** menyimpan data dan melayani query.
 
-**Takeaway:** most of the complexity is hidden per tablet. Each tablet is a small, independently replicated database.
+**Pelajaran:** kerumitannya dipecah per tablet. Setiap tablet ibarat database kecil yang direplikasi sendiri-sendiri.
 
-## Stage 3 · Running a cluster in the cloud (UCF091)
+## Tahap 3 · Menjalankan cluster di cloud (UCF091)
 
-**Question:** what does it take to get a cluster running?
+**Pertanyaan:** apa saja yang dibutuhkan untuk menyalakan sebuah cluster?
 
-- Created a YugabyteDB Aeon account and a free cluster.
-- Connected through Cloud Shell and ran SQL against it.
+- Membuat akun YugabyteDB Aeon dan cluster gratis.
+- Terhubung lewat Cloud Shell dan menjalankan SQL di sana.
 
-**Takeaway:** a managed service removes most operational work, but the same architecture runs underneath.
+**Pelajaran:** layanan terkelola menghilangkan sebagian besar pekerjaan operasional, tapi arsitektur di bawahnya tetap sama.
 
-## Stage 4 · Replication, availability and scale (DBA100)
+## Tahap 4 · Replikasi, ketersediaan, dan skala (DBA100)
 
-**Question:** what happens when data grows or a node dies?
+**Pertanyaan:** apa yang terjadi saat data bertambah atau node mati?
 
-- Hash and range sharding, and automatic tablet splitting.
-- Replication factor, leader placement and cluster balancing.
-- Continuous availability: leader election after a failure, typically in about 2 seconds.
-- Geo-distribution across zones and regions.
+- Hash sharding, range sharding, dan pemecahan tablet otomatis.
+- Replication factor, penempatan leader, dan load balancing.
+- Continuous availability: leader baru dipilih setelah ada yang gagal, biasanya dalam ±2 detik.
+- Geo-distribution lintas zone dan region.
 
-**Takeaway:** fault tolerance is a property of the majority rule. With RF 3, any one node can fail.
+**Pelajaran:** toleransi kegagalan berasal dari aturan mayoritas. Dengan RF 3, satu node mana pun boleh mati.
 
-## Stage 5 · SQL on a distributed database (YSQLE01–04)
+## Tahap 5 · SQL di database terdistribusi (YSQLE01–04)
 
-**Question:** does SQL feel any different on YugabyteDB?
+**Pertanyaan:** apakah menulis SQL di YugabyteDB terasa berbeda?
 
-| Exercise | Practised |
+| Latihan | Yang dipraktikkan |
 |---|---|
 | YSQLE01 Simple queries | `SELECT`, `WHERE`, `ORDER BY`, `LIMIT` |
-| YSQLE02 Joins and subqueries | `INNER JOIN`, `LEFT OUTER JOIN`, `UNION`, subqueries |
+| YSQLE02 Joins and subqueries | `INNER JOIN`, `LEFT OUTER JOIN`, `UNION`, subquery |
 | YSQLE03 Modifying data | `INSERT`, `UPDATE`, `DELETE` |
-| YSQLE04 Aggregation queries | `count`, `avg`, `GROUP BY`, window functions such as `rank()` |
+| YSQLE04 Aggregation queries | `count`, `avg`, `GROUP BY`, window function seperti `rank()` |
 
-**Takeaway:** writing SQL is the same as on PostgreSQL. What changes is the cost model: where the rows live matters.
+**Pelajaran:** cara menulis SQL-nya sama dengan PostgreSQL. Yang berubah adalah biayanya: lokasi baris ikut menentukan kecepatan.
 
-## Stage 6 · Next: YSQL Development (in progress)
+## Tahap 6 · Berikutnya: YSQL Development (sedang berjalan)
 
-YSQL101 covers building applications on YSQL. It is in progress and has no credential yet, so it is not counted anywhere in this repository.
+YSQL101 membahas pembuatan aplikasi di atas YSQL. Course ini masih berjalan dan belum ada kredensialnya, jadi tidak dihitung di mana pun dalam repo ini.
 
-## Concept map
+## Peta konsep
 
-| Concept | Introduced | Deepened | Practised |
+| Konsep | Dikenalkan | Diperdalam | Dipraktikkan |
 |---|---|---|---|
 | Scale out | UCF100 | DBA100 | |
-| Tablets and sharding | UCF101 | DBA100 | YSQLE01–04 (schema) |
-| Raft replication | UCF101 | DBA100 | |
-| YB-Master / YB-TServer | UCF101 | DBA100 | UCF091 (managed cluster) |
+| Tablet dan sharding | UCF101 | DBA100 | YSQLE01–04 (skema) |
+| Replikasi Raft | UCF101 | DBA100 | |
+| YB-Master / YB-TServer | UCF101 | DBA100 | UCF091 (cluster terkelola) |
 | YSQL | UCF101 | | YSQLE01–04 |
